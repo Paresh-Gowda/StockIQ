@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#173438" />
+    <title>StockIQ</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <a class="logo" href="#overview" aria-label="StockIQ overview"
+          ><span class="brandmark"><i></i><i></i><i></i><i></i></span>Stock<span
+            >IQ</span
+          ></a
+        >
+        <div class="store">
+          <div class="avatar store-avatar">M</div>
+          <div><b>Metro Retail</b><small>Main branch</small></div>
+        </div>
+        <nav aria-label="Main navigation">
+          <p class="nav-heading">WORKSPACE</p>
+          <button data-page="overview" class="nav-btn">
+            <span class="navicon">▦</span>Overview</button
+          ><button data-page="inventory" class="nav-btn">
+            <span class="navicon">▤</span>Inventory</button
+          ><button data-page="sales" class="nav-btn">
+            <span class="navicon">▱</span>Sales & billing</button
+          ><button data-page="restock" class="nav-btn">
+            <span class="navicon">↻</span>Purchase orders
+          </button>
+          <p class="nav-heading second">INSIGHTS</p>
+          <button data-page="alerts" class="nav-btn">
+            <span class="navicon">◉</span>Alerts &amp; activity
+            <span class="nav-count" id="alertCount">5</span></button
+          ><button data-page="analytics" class="nav-btn">
+            <span class="navicon">▥</span>Analytics</button
+          ><button data-page="price-intelligence" class="nav-btn">
+            <span class="navicon">↗</span>Price intelligence</button
+          ><button data-page="reports" class="nav-btn">
+            <span class="navicon">▥</span>Reports
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="mini-status">
+            <span class="live-dot"></span>Demo workspace
+            <button
+              class="reset-demo-btn"
+              data-action="reset-demo"
+              title="Reset to original demo data"
+            >
+              Reset
+            </button>
+          </div>
+          <div class="profile">
+            <div class="avatar">PR</div>
+            <div><b>Paresh R.</b><small>Store manager</small></div>
+          </div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <button
+            class="icon-btn menu-btn"
+            id="menuToggle"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <div class="breadcrumb">
+            <strong class="header-brand">StockIQ</strong> <span>/</span>
+            <b id="crumb">Overview</b>
+          </div>
+          <div class="top-actions">
+            <button class="search-trigger" id="globalSearch">
+              <span>⌕</span> Search products <kbd>Ctrl K</kbd></button
+            ><button
+              class="icon-btn bell"
+              id="notifications"
+              aria-label="Stock notifications"
+            >
+              ◉<i></i></button
+            ><span class="sync-status" id="syncStatus"
+              ><i class="live-dot"></i> Live updates</span
+            >
+            <div
+              class="clock-display"
+              aria-label="Current Indian Standard Time"
+            >
+              <time id="liveClock">--:--:--</time
+              ><span class="clock-zone">IST</span>
+            </div>
+            <span class="top-date" id="today"></span>
+          </div>
+        </header>
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+    <dialog id="dialog"><div id="dialogBody"></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
